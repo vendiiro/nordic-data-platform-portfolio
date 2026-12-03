@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP decision preview</title><style>
+* { box-sizing: border-box }
+body { margin: 0; background: #edf2f2; color: #183036; font: 16px/1.5 system-ui, sans-serif }
+main { width: min(1120px, 94%); margin: 2rem auto }
+header, section { background: white; border-radius: 14px; padding: 1.5rem }
+header { background: #16363a; color: #f3fcfb; margin-bottom: 1rem }
+h1, h2, p { margin: 0 0 .65rem }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1 }
+small { color: #ccdfdc }
+.summary, .panels { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr) }
+.summary { margin-top: 1.25rem }
+.summary div { border-top: 1px solid #799795; padding-top: .6rem }
+.summary strong { display: block; font-size: 1.7rem }
+.panels { grid-template-columns: repeat(2, 1fr) }
+.panels section:last-child { grid-column: 1 / -1 }
+.bar { margin: .55rem 0 }
+.bar span { display: flex; justify-content: space-between; gap: .75rem }
+meter { display: block; width: 100%; height: 1rem; accent-color: #087567 }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+td, th { text-align: right; padding: .5rem; border-bottom: 1px solid #dfe8e7 }
+td:first-child, th:first-child { text-align: left }
+@media (max-width: 700px) { .panels { grid-template-columns: 1fr } section { padding: .85rem } }
+</style></head>
+<body>
+<main>
+<header>
+<small>Synthetic ERP portfolio scenario · 2026-03-31</small>
+<h1>Purchasing and inventory review</h1>
+<p>Identify where to review purchasing commitments, supplier delivery and stock coverage.</p>
+<div class="summary">
+<div><strong>74%</strong>ordered value in top 10 SKUs</div>
+<div><strong>38</strong>stock pairs at 14 days of cover or less</div>
+<div><strong>33</strong>stock pairs without issues in 60 days</div>
+</div>
+</header>
+<div class="panels">
+<section><h2>Spend concentration</h2>
+<p>Six largest SKU shares of ordered value. Class A contains 14 of 50 SKUs.</p>
+<div class="bar"><span><b>SKU0005</b>15.3%</span><meter min="0" max="100" value="15.3284" aria-label="SKU0005"></meter></div><div class="bar"><span><b>SKU0006</b>13.9%</span><meter min="0" max="100" value="13.9428" aria-label="SKU0006"></meter></div><div class="bar"><span><b>SKU0004</b>11.0%</span><meter min="0" max="100" value="11.0402" aria-label="SKU0004"></meter></div><div class="bar"><span><b>SKU0001</b>8.8%</span><meter min="0" max="100" value="8.8378" aria-label="SKU0001"></meter></div><div class="bar"><span><b>SKU0010</b>7.8%</span><meter min="0" max="100" value="7.8477" aria-label="SKU0010"></meter></div><div class="bar"><span><b>SKU0007</b>6.6%</span><meter min="0" max="100" value="6.5982" aria-label="SKU0007"></meter></div></section>
+<section><h2>Delivery performance</h2>
+<p>Six suppliers with the most ordered value, among those with at least five due lines.</p>
+<div class="bar"><span><b>SUP018</b>3% OTIF · 35 due · €778,659</span><meter min="0" max="100" value="2.8571" aria-label="SUP018"></meter></div><div class="bar"><span><b>SUP005</b>32% OTIF · 38 due · €743,121</span><meter min="0" max="100" value="31.5789" aria-label="SUP005"></meter></div><div class="bar"><span><b>SUP008</b>22% OTIF · 37 due · €696,116</span><meter min="0" max="100" value="21.6216" aria-label="SUP008"></meter></div><div class="bar"><span><b>SUP010</b>64% OTIF · 25 due · €467,230</span><meter min="0" max="100" value="64.0000" aria-label="SUP010"></meter></div><div class="bar"><span><b>SUP015</b>0% OTIF · 31 due · €425,014</span><meter min="0" max="100" value="0.0000" aria-label="SUP015"></meter></div><div class="bar"><span><b>SUP013</b>62% OTIF · 34 due · €409,406</span><meter min="0" max="100" value="61.7647" aria-label="SUP013"></meter></div></section>
+<section><h2>Inventory review</h2>
+<p>Lowest estimated cover. Compare the same SKU across warehouses before acting.
+The estimate uses the last 30 days of issue movements and excludes pairs without an estimate.</p>
+<table><thead><tr><th>SKU</th><th>Warehouse</th><th>On hand</th>
+<th>Issued in 30 days</th><th>Cover (days)</th></tr></thead><tbody><tr><td>SKU0005</td><td>WH3</td><td>19</td><td>118</td><td>4.8</td></tr><tr><td>SKU0029</td><td>WH1</td><td>104</td><td>604</td><td>5.2</td></tr><tr><td>SKU0001</td><td>WH1</td><td>99</td><td>557</td><td>5.3</td></tr><tr><td>SKU0001</td><td>WH3</td><td>18</td><td>102</td><td>5.3</td></tr><tr><td>SKU0005</td><td>WH1</td><td>102</td><td>573</td><td>5.3</td></tr><tr><td>SKU0009</td><td>WH1</td><td>86</td><td>483</td><td>5.3</td></tr><tr><td>SKU0013</td><td>WH1</td><td>82</td><td>463</td><td>5.3</td></tr><tr><td>SKU0017</td><td>WH1</td><td>93</td><td>527</td><td>5.3</td></tr></tbody></table>
+</section>
+</div>
+</main></body></html>
